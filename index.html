@@ -97,7 +97,7 @@
   .login-card { width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 28px 24px; border: 1px solid var(--borda); box-shadow: 0 14px 40px rgba(31,78,121,.12); }
   .login-card .titulo { font-size: 22px; text-align: center; margin-bottom: 4px; }
   .login-sub { text-align: center; color: var(--cinzat); font-size: 13px; margin-bottom: 6px; }
-  .login-logo { display: flex; justify-content: center; padding: 22px 0 6px; }
+  .login-logo { position: fixed; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; pointer-events: none; z-index: 1; }
   .login-logo img { width: 210px; max-width: 62%; height: auto; display: block; }
 </style>
 </head>
@@ -340,6 +340,7 @@
     $('t-entrada').className = 'chip' + (t === 'Entrada' ? ' on-entrada' : '');
     $('t-saida').className = 'chip' + (t === 'Saída' ? ' on-saida' : '');
     $('comp-obr').textContent = t === 'Saída' ? '(obrigatório em saída)' : '(opcional)';
+    $('f-desc').placeholder = t === 'Saída' ? 'Ex.: compra de material' : 'Ex.: Entradas cantina';
     $('comp-dica').textContent = t === 'Saída'
       ? 'Nota fiscal com CNPJ da igreja (preferencialmente escaneada).'
       : 'Comprovante de depósito na conta da igreja.';
