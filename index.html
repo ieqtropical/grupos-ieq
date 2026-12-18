@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Administração GRUPOS - IEQ do Tropical</title>
+<title>Administração - IEQ do Tropical</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
   :root {
@@ -99,19 +99,133 @@
   .login-sub { text-align: center; color: var(--cinzat); font-size: 13px; margin-bottom: 6px; }
   .login-logo { position: fixed; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; pointer-events: none; z-index: 1; }
   .login-logo img { width: 210px; max-width: 62%; height: auto; display: block; }
+
+  /* agenda de eventos */
+  .pills { display: flex; gap: 8px; margin-bottom: 12px; }
+  .pill { flex: 1; padding: 11px 6px; border-radius: 12px; border: 1.5px solid #d5dde8; background: #fff; font-family: var(--fonte); font-weight: 700; font-size: 13px; color: #4a5566; cursor: pointer; }
+  .pill.on { border-color: var(--azul2); background: var(--azulc); color: var(--azul); }
+  .filtros { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 6px; }
+  .filtros > div { min-width: 0; }
+  .filtros input { width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+  .filtros select { font-size: 14px; padding: 11px 10px; }
+  .evento { background: #fff; border: 1px solid var(--borda); border-left: 4px solid var(--azul2); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .evento .hora { font-size: 13px; font-weight: 700; color: var(--azul); }
+  .evento .tit { font-weight: 800; font-size: 15px; margin-top: 3px; }
+  .evento .det { font-size: 13px; color: var(--cinzat); margin-top: 4px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #eef3f9; color: #23496e; margin: 2px 4px 0 0; }
+  .acoes .editar { background: var(--azul2); }
+  .mes-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .mes-nav button { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 14px; font-family: var(--fonte); font-weight: 700; font-size: 16px; cursor: pointer; }
+  .mes-nav b { color: var(--azul); text-transform: capitalize; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 8px; }
+  .cal .dow { font-size: 11px; font-weight: 700; color: var(--cinzat); text-align: center; padding: 4px 0; }
+  .cal .dia { width: 100%; min-height: 52px; border: 1px solid var(--borda); border-radius: 10px; padding: 4px; background: #fff; font-family: var(--fonte); font-size: 13px; color: #1d2733; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; }
+  .cal .dia.hoje { border-color: var(--azul2); box-shadow: inset 0 0 0 1px var(--azul2); }
+  .cal .dia.sel { background: var(--azulc); }
+  .cal .dia .n { font-weight: 700; }
+  .cal .dia { min-height: 92px; align-items: stretch; overflow: hidden; }
+  .cal .dia .n { align-self: center; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; }
+  .cal .dia.hoje .n { background: var(--azul2); color: #fff; }
+  .cal .dia.hoje { border-color: var(--borda); box-shadow: none; }
+  .cal .dia .faixas { display: flex; flex-direction: column; gap: 2px; width: calc(100% + 8px); margin: 4px -4px 0; }
+  .cal .dia .faixa { display: block; width: 100%; box-sizing: border-box; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.35; padding: 3px 5px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .cal .dia .mais { font-size: 10px; font-weight: 700; color: var(--cinzat); padding-left: 4px; }
+
+  /* topo compacto (telas internas) */
+  .topo { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  #btn-sair { position: static; margin-left: auto; }
+  #quem { display: inline; margin: 0; font-size: 12px; opacity: .9; }
+  .voltar { background: rgba(255,255,255,.16); color: #fff; border: 0; width: 38px; height: 38px; border-radius: 12px; font-size: 26px; line-height: 1; cursor: pointer; font-family: var(--fonte); flex-shrink: 0; }
+  .topo-texto { flex: 1; min-width: 0; }
+  .topo-secao { font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
+  .topo-sub { font-size: 12px; opacity: .9; margin-top: 1px; }
+  /* início */
+  .hero { background: linear-gradient(160deg, #1F4E79 0%, #2E75B6 100%); color: #fff; text-align: center; padding: 46px 20px 64px; border-radius: 0 0 34px 34px; box-shadow: 0 14px 30px rgba(31,78,121,.22); position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.07); right: -100px; top: -120px; }
+  .hero::before { content: ''; position: absolute; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.05); left: -60px; bottom: -70px; }
+  .hero-logo { display: inline-block; background: #fff; border-radius: 22px; padding: 16px 20px; box-shadow: 0 12px 28px rgba(0,0,0,.18); position: relative; z-index: 1; }
+  .hero-logo img { width: 220px; max-width: 68vw; display: block; }
+  .hero h1 { position: relative; z-index: 1; margin: 24px 0 4px; font-size: 30px; font-weight: 800; letter-spacing: -.6px; }
+  .hero p { position: relative; z-index: 1; margin: 0; font-size: 14px; opacity: .92; }
+  .home-cards { max-width: 520px; margin: -30px auto 0; padding: 0 16px 40px; display: grid; gap: 14px; position: relative; z-index: 2; }
+  .admin-cab { max-width: 520px; margin: 0 auto; padding: 22px 16px 0; }
+  .admin-cab .titulo { font-size: 24px; margin-bottom: 2px; }
+  .admin-cab p { margin: 0; color: var(--cinzat); font-size: 14px; }
+  .admin-wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 14px; }
+  .home-card { display: flex; align-items: center; gap: 16px; width: 100%; background: #fff; border: 1px solid var(--borda); border-radius: 22px; padding: 18px; text-align: left; cursor: pointer; font-family: var(--fonte); box-shadow: 0 10px 26px rgba(31,78,121,.10); color: #1d2733; }
+  .home-card:active { transform: scale(.985); }
+  .home-card .ic { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 27px; background: linear-gradient(135deg, #E8F1FA, #d6e6f7); flex-shrink: 0; }
+  .home-card .tx { min-width: 0; flex: 1; }
+  .home-card .tx b { display: block; font-size: 17px; font-weight: 800; }
+  .home-card .tx span { display: block; font-size: 13px; color: var(--cinzat); margin-top: 2px; }
+  .home-card .seta { font-size: 26px; color: var(--azul2); font-weight: 700; }
+  #ag-novo { margin-bottom: 16px; }
+  /* Notebook/tablet: a agenda ocupa a tela toda */
+  @media (min-width: 900px) {
+    body.agenda-larga main { max-width: none; padding: 20px 32px 60px; }
+    body.agenda-larga .cal { padding: 14px; gap: 6px; }
+    body.agenda-larga .cal .dia { min-height: 130px; padding: 8px; }
+    body.agenda-larga .cal .dia .n { width: 30px; height: 30px; line-height: 30px; font-size: 15px; }
+    body.agenda-larga .cal .dia .faixa { font-size: 12px; padding: 4px 6px; }
+    body.agenda-larga .cal .dia .mais { font-size: 12px; }
+    body.agenda-larga .cal .dow { font-size: 13px; padding: 8px 0; }
+    body.agenda-larga #ag-conteudo, body.agenda-larga #tela-agenda { max-width: none; }
+  }
 </style>
 </head>
 <body>
 
-<div class="topo">
-  <div class="marca-linha1">Administração Financeira</div>
-  <div class="marca-linha2">Grupos Geracionais</div>
-  <div class="marca-linha3">IEQ do Tropical.</div>
-  <small id="quem">Carregando…</small>
+<header class="topo hidden" id="topo">
+  <button class="voltar" id="btn-voltar" aria-label="Voltar">‹</button>
+  <div class="topo-texto">
+    <div class="topo-secao" id="topo-secao"></div>
+    <div class="topo-sub">IEQ do Tropical<span id="quem"></span></div>
+  </div>
   <button id="btn-sair" class="hidden">Sair</button>
-</div>
+</header>
+
+<!-- INÍCIO (sem login) -->
+<section id="tela-inicio" class="tela">
+  <div class="hero">
+    <div class="hero-logo"><img src="logo.png" alt="Quadrangular do Tropical"></div>
+    <h1>IEQ do Tropical</h1>
+    <p>Agenda de eventos e administração dos grupos</p>
+  </div>
+  <div class="home-cards">
+    <button class="home-card" id="card-agenda">
+      <span class="ic">📅</span>
+      <span class="tx"><b>Agenda de eventos</b><span>Próximos eventos, calendário e histórico</span></span>
+      <span class="seta">›</span>
+    </button>
+    <button class="home-card" id="card-admin">
+      <span class="ic">🔐</span>
+      <span class="tx"><b>Administração</b><span>Financeiro e cadastro de eventos</span></span>
+      <span class="seta">›</span>
+    </button>
+  </div>
+</section>
 
 <main>
+  <!-- ADMINISTRAÇÃO (depois do login) -->
+  <section id="tela-admin" class="tela hidden">
+    <div class="admin-cab">
+      <div class="titulo" id="admin-ola">Administração</div>
+      <p>Escolha o que quer fazer.</p>
+    </div>
+    <div class="admin-wrap">
+      <button class="home-card" id="card-financeiro">
+        <span class="ic">💰</span>
+        <span class="tx"><b>Financeiro</b><span id="card-fin-sub">Lançamentos, saldos e extrato</span></span>
+        <span class="seta">›</span>
+      </button>
+      <button class="home-card" id="card-cadastro">
+        <span class="ic">🗓️</span>
+        <span class="tx"><b>Eventos da agenda</b><span id="card-ev-sub">Cadastrar, editar e excluir eventos</span></span>
+        <span class="seta">›</span>
+      </button>
+    </div>
+  </section>
+
   <!-- LOGIN -->
   <section id="tela-login" class="tela hidden login-tela">
     <div class="login-caixa">
@@ -180,10 +294,51 @@
     <div id="lista-extrato"></div>
   </section>
 
+  <!-- AGENDA -->
+  <section id="tela-agenda" class="tela hidden">
+    <div class="titulo">Agenda de eventos</div>
+    <div class="pills">
+      <button class="pill on" data-ag="proximos">Próximos</button>
+      <button class="pill" data-ag="calendario">Calendário</button>
+      <button class="pill" data-ag="historico">Histórico</button>
+    </div>
+    <div class="filtros">
+      <select id="ag-f-departamento"></select>
+      <select id="ag-f-nivel"></select>
+    </div>
+    <button class="btn hidden" id="ag-novo">+ Novo evento</button>
+
+    <div class="card hidden" id="ag-form">
+      <div class="titulo" id="ag-form-titulo">Novo evento</div>
+      <label>Data</label>
+      <input id="ag-data" type="date">
+      <div class="filtros" style="margin-top:0">
+        <div><label>Início</label><input id="ag-inicio" type="time"></div>
+        <div><label>Fim</label><input id="ag-fim" type="time"></div>
+      </div>
+      <label>Título</label>
+      <input id="ag-titulo" type="text" placeholder="Ex.: Culto de jovens">
+      <label>Descrição</label>
+      <textarea id="ag-desc" placeholder="Detalhes do evento"></textarea>
+      <label>Local</label>
+      <input id="ag-local" type="text" placeholder="Ex.: Templo sede">
+      <label>Departamento do evento</label>
+      <select id="ag-departamento"></select>
+      <label>Nível</label>
+      <select id="ag-nivel"></select>
+      <button class="btn" id="ag-salvar">Salvar evento</button>
+      <button class="btn verm" id="ag-cancelar" style="margin-top:8px">Cancelar</button>
+      <div id="msg-agenda"></div>
+    </div>
+
+    <div id="ag-conteudo"></div>
+  </section>
+
   <!-- APROVAR -->
   <section id="tela-aprovar" class="tela hidden">
     <div class="titulo">Aguardando aprovação</div>
     <div id="lista-aprovar"></div>
+    <div id="lista-aprovar-agenda"></div>
   </section>
 </main>
 
@@ -191,6 +346,7 @@
   <button data-tela="lancar" class="ativo">➕ Lançar</button>
   <button data-tela="saldos">💰 Saldos</button>
   <button data-tela="extrato">📋 Extrato</button>
+  <button data-tela="agenda">📅 Agenda</button>
   <button data-tela="aprovar" id="menu-aprovar" class="hidden">✅ Aprovar</button>
 </nav>
 
@@ -240,45 +396,66 @@
   }
 
   // ---------------------------------------------------------- navegação
+  var TELAS_FINANCEIRO = ['lancar', 'saldos', 'extrato', 'aprovar'];
+  var NOME_TELA = {
+    inicio: 'IEQ do Tropical', agenda: 'Agenda de eventos', login: 'Entrar', admin: 'Administração',
+    lancar: 'Financeiro · Lançar', saldos: 'Financeiro · Saldos', extrato: 'Financeiro · Extrato', aprovar: 'Financeiro · Aprovar'
+  };
   document.querySelectorAll('nav button').forEach(function (b) {
     b.addEventListener('click', function () { mostrarTela(b.getAttribute('data-tela')); });
   });
+
   function mostrarTela(nome) {
+    TELA_ATUAL = nome;
+    document.body.classList.toggle('agenda-larga', nome === 'agenda');
     document.querySelectorAll('.tela').forEach(function (t) { t.classList.add('hidden'); });
     $('tela-' + nome).classList.remove('hidden');
+    var financeiro = TELAS_FINANCEIRO.indexOf(nome) >= 0;
+    $('menu').classList.toggle('hidden', !(financeiro && ESTADO));
     document.querySelectorAll('nav button').forEach(function (b) {
       b.classList.toggle('ativo', b.getAttribute('data-tela') === nome);
     });
+    $('topo').classList.toggle('hidden', nome === 'inicio');
+    $('topo-secao').textContent = NOME_TELA[nome] || '';
+    $('btn-sair').classList.toggle('hidden', !(TOKEN && ESTADO) || nome === 'inicio' || nome === 'login');
+    $('ag-novo').classList.toggle('hidden', !(nome === 'agenda' && AGENDA_ADMIN));
+    if (nome === 'agenda') atualizarAgenda();
+    if (nome === 'admin') renderAdmin();
     if (nome === 'saldos') renderSaldos();
     if (nome === 'extrato') renderExtrato();
     if (nome === 'aprovar') renderAprovar();
     window.scrollTo(0, 0);
   }
 
+  function voltar() {
+    var pai = { agenda: AGENDA_ADMIN ? 'admin' : 'inicio', login: 'inicio', admin: 'inicio' };
+    mostrarTela(pai[TELA_ATUAL] || (TELAS_FINANCEIRO.indexOf(TELA_ATUAL) >= 0 ? 'admin' : 'inicio'));
+  }
+  $('btn-voltar').addEventListener('click', voltar);
+
   // ---------------------------------------------------------- carregar
   function carregar() {
-    if (!TOKEN) return mostrarLogin('');
+    if (!TOKEN) return;
     mostrarCarregando(true);
     chamar('carregarEstado', [TOKEN],
-        function (estado) {
+      function (estado) {
         mostrarCarregando(false);
         ESTADO = estado;
-        $('quem').textContent = estado.usuario.nome + (estado.usuario.secretario ? ' · Secretário' : ' · Líder ' + (estado.usuario.grupos || []).join(', '));
+        $('quem').textContent = ' · ' + estado.usuario.nome + (estado.usuario.secretario ? ' · Secretário' : ' · Líder ' + (estado.usuario.grupos || []).join(', '));
         if (estado.usuario.secretario) $('menu-aprovar').classList.remove('hidden');
-        $('menu').classList.remove('hidden');
-        $('btn-sair').classList.remove('hidden');
         preencherFormulario();
         renderSaldos();
-        mostrarTela('lancar');
+        atualizarAgenda();
+        if (TELA_ATUAL === 'login') mostrarTela('admin');
+        else if (TELA_ATUAL === 'admin') renderAdmin();
       },
-        function (e) {
+      function (e) {
         mostrarCarregando(false);
         if (/expirou|não tem acesso/.test(e.message)) {
           TOKEN = null;
           try { localStorage.removeItem('ieq_token'); } catch (x) {}
           return mostrarLogin(e.message);
         }
-        mostrarTela('lancar');
         erro(e.message);
       });
   }
@@ -291,19 +468,18 @@
   $('btn-sair').addEventListener('click', function () {
     var t = TOKEN;
     TOKEN = null;
+    ESTADO = null;
+    AGENDA_ADMIN = false;
     try { localStorage.removeItem('ieq_token'); } catch (e) {}
-    $('btn-sair').classList.add('hidden');
-    mostrarLogin('Você saiu. Entre de novo para continuar.');
+    $('quem').textContent = '';
     if (t) chamar('sair', [t], function () {}, function () {});
+    mostrarTela('inicio');
   });
 
   function mostrarLogin(msg) {
     ESTADO = null;
-    $('btn-sair').classList.add('hidden');
-    $('menu').classList.add('hidden');
     $('quem').textContent = '';
-    document.querySelectorAll('.tela').forEach(function (t) { t.classList.add('hidden'); });
-    $('tela-login').classList.remove('hidden');
+    mostrarTela('login');
     $('msg-login').innerHTML = msg ? '<div class="erro">' + esc(msg) + '</div>' : '';
   }
 
@@ -546,6 +722,7 @@
 
   function renderAprovar() {
     if (!ESTADO || !ESTADO.usuario.secretario) return;
+    renderAprovarAgenda();
     if (!ESTADO.pendentes.length) {
       $('lista-aprovar').innerHTML = '<div class="vazio">Nenhum lançamento aguardando aprovação.</div>';
       return;
@@ -587,8 +764,304 @@
         function (e) { mostrarCarregando(false); alert(e.message); });
   }
 
+
+  // ---------------------------------------------------------- agenda de eventos
+  var ADM_GERAL = 'Administração Geral';
+  var AGENDA = null, AG_ABA = 'proximos', AG_EDIT = null, AG_MES = null, AG_DIA = null;
+  var AGENDA_ADMIN = false, TELA_ATUAL = 'inicio';
+  var MESES_NOME = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+  function optAgenda(x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }
+
+  function atualizarAgenda() {
+    var logado = !!TOKEN;
+    chamar(logado ? 'carregarAgenda' : 'carregarAgendaPublica', logado ? [TOKEN] : [],
+      function (dados) {
+        AGENDA = dados;
+        preencherOpcoesAgenda();
+        renderAgenda();
+        renderAprovarAgenda();
+        if (TELA_ATUAL === 'admin') renderAdmin();
+      },
+      function (e) {
+        if (logado && /expirou/.test(e.message)) {
+          TOKEN = null;
+          ESTADO = null;
+          AGENDA_ADMIN = false;
+          try { localStorage.removeItem('ieq_token'); } catch (x) {}
+          return atualizarAgenda();
+        }
+        alert(e.message);
+      });
+  }
+
+  function todosEventos() {
+    return AGENDA ? AGENDA.eventos.concat(AGENDA.pendentes) : [];
+  }
+
+  // na agenda pública só aparecem os aprovados; na administrativa, também os pendentes
+  function eventosVisiveis() {
+    if (!AGENDA) return [];
+    return AGENDA_ADMIN ? todosEventos() : AGENDA.eventos;
+  }
+
+  function podeMexer(e) {
+    if (AGENDA.usuario.secretario) return true;
+    return e.coordenadoria !== ADM_GERAL && AGENDA.usuario.grupos.indexOf(e.coordenadoria) >= 0;
+  }
+
+  function preencherOpcoesAgenda() {
+    var filtroDepartamento = $('ag-f-departamento').value, filtroNivel = $('ag-f-nivel').value, departamentoForm = $('ag-departamento').value;
+    $('ag-f-departamento').innerHTML = '<option value="">Todos os departamentos</option>' + AGENDA.coordenadorias.map(optAgenda).join('');
+    $('ag-f-nivel').innerHTML = '<option value="">Todos os níveis</option>' + AGENDA.niveis.map(optAgenda).join('');
+    var departamentos = AGENDA.usuario.secretario ? AGENDA.coordenadorias : AGENDA.usuario.grupos;
+    $('ag-departamento').innerHTML = '<option value="">Escolha o departamento</option>' + departamentos.map(optAgenda).join('');
+    $('ag-nivel').innerHTML = '<option value="">Escolha o nível</option>' + AGENDA.niveis.map(optAgenda).join('');
+    $('ag-f-departamento').value = filtroDepartamento;
+    $('ag-f-nivel').value = filtroNivel;
+    $('ag-departamento').value = departamentoForm;
+  }
+
+  function filtrarAgenda(lista) {
+    var departamento = $('ag-f-departamento').value, nivel = $('ag-f-nivel').value;
+    return lista.filter(function (e) {
+      return (!departamento || e.coordenadoria === departamento) && (!nivel || e.nivel === nivel);
+    });
+  }
+
+  function ordenarAgenda(a, b) {
+    if (a.dataISO !== b.dataISO) return a.dataISO < b.dataISO ? -1 : 1;
+    return String(a.inicio).localeCompare(String(b.inicio));
+  }
+
+  document.querySelectorAll('.pill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      AG_ABA = b.getAttribute('data-ag');
+      document.querySelectorAll('.pill').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderAgenda();
+    });
+  });
+  $('ag-f-departamento').addEventListener('change', function () { renderAgenda(); });
+  $('ag-f-nivel').addEventListener('change', function () { renderAgenda(); });
+
+  function corEvento(e) { return COR[e.coordenadoria] || '#595959'; }
+
+  function cardEvento(e) {
+    var horario = e.inicio ? e.inicio + (e.fim ? ' às ' + e.fim : '') : 'Horário a combinar';
+    var selo = e.status === 'Pendente'
+      ? ' <span class="status st-Pendente">' + (e.pedidoExclusao ? 'Pedido de exclusão' : 'Aguardando aprovação') + '</span>'
+      : '';
+    var acoes = '';
+    if (AGENDA_ADMIN && podeMexer(e)) {
+      var rotulo = (!AGENDA.usuario.secretario && e.status === 'Aprovado') ? 'Pedir exclusão' : 'Excluir';
+      acoes = '<div class="acoes"><button class="editar" onclick="editarEvento(' + e.linha + ')">Editar</button>' +
+        '<button class="verm" onclick="excluirEvento(' + e.linha + ')">' + rotulo + '</button></div>';
+    }
+    return '<div class="evento" style="border-left-color:' + corEvento(e) + '">' +
+      '<div class="hora">' + dataBR(e.dataISO) + ' · ' + esc(horario) + '</div>' +
+      '<div class="tit">' + esc(e.titulo) + selo + '</div>' +
+      '<div class="det"><span class="tag" style="background:' + corEvento(e) + ';color:#fff">' + esc(e.coordenadoria) + '</span><span class="tag">' + esc(e.nivel) + '</span></div>' +
+      (e.local ? '<div class="det">📍 ' + esc(e.local) + '</div>' : '') +
+      (e.descricao ? '<div class="det">' + esc(e.descricao) + '</div>' : '') +
+      acoes + '</div>';
+  }
+
+  // Estilo Google Agenda: cada evento vira uma faixa colorida com o nome; sobra vira "+N".
+  function gradeEventos(lista) {
+    var ordenados = lista.slice().sort(ordenarAgenda);
+    var mostra = ordenados.slice(0, 3);
+    var html = mostra.map(function (ev) {
+      return '<span class="faixa" style="background:' + corEvento(ev) + '">' + esc(ev.titulo) + '</span>';
+    }).join('');
+    if (ordenados.length > 3) html += '<span class="mais">+' + (ordenados.length - 3) + ' mais</span>';
+    return '<span class="faixas">' + html + '</span>';
+  }
+
+  function renderAgenda() {
+    if (!AGENDA) return;
+    if (AG_ABA === 'calendario') return renderCalendario();
+    var lista;
+    if (AG_ABA === 'historico') {
+      lista = filtrarAgenda(AGENDA.eventos.filter(function (e) { return e.passado; }))
+        .sort(function (a, b) { return ordenarAgenda(b, a); });
+    } else {
+      lista = filtrarAgenda(eventosVisiveis().filter(function (e) { return !e.passado; })).sort(ordenarAgenda);
+    }
+    $('ag-conteudo').innerHTML = lista.length ? lista.map(cardEvento).join('') : '<div class="vazio">Nenhum evento aqui.</div>';
+  }
+
+  function renderCalendario() {
+    if (!AG_MES) { var h = new Date(); AG_MES = { ano: h.getFullYear(), mes: h.getMonth() }; }
+    var porDia = {};
+    filtrarAgenda(eventosVisiveis()).forEach(function (e) {
+      (porDia[e.dataISO] = porDia[e.dataISO] || []).push(e);
+    });
+    var primeiro = new Date(AG_MES.ano, AG_MES.mes, 1).getDay();
+    var dias = new Date(AG_MES.ano, AG_MES.mes + 1, 0).getDate();
+    var hoje = hojeISO();
+    var cel = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(function (x) { return '<div class="dow">' + x + '</div>'; }).join('');
+    for (var i = 0; i < primeiro; i++) cel += '<div></div>';
+    for (var d = 1; d <= dias; d++) {
+      var iso = AG_MES.ano + '-' + String(AG_MES.mes + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      cel += '<button class="dia' + (iso === hoje ? ' hoje' : '') + (iso === AG_DIA ? ' sel' : '') + '" onclick="escolherDia(\'' + iso + '\')">' +
+        '<span class="n">' + d + '</span>' + (porDia[iso] ? gradeEventos(porDia[iso]) : '') + '</button>';
+    }
+    var topo = '<div class="mes-nav"><button onclick="mudarMes(-1)">‹</button><b>' + MESES_NOME[AG_MES.mes] + ' ' + AG_MES.ano + '</b><button onclick="mudarMes(1)">›</button></div>';
+    var detalhe = '';
+    if (AG_DIA) {
+      var dia = (porDia[AG_DIA] || []).sort(ordenarAgenda);
+      detalhe = '<div class="titulo" style="margin-top:14px;font-size:16px">' + dataBR(AG_DIA) + '</div>' +
+        (dia.length ? dia.map(cardEvento).join('') : '<div class="vazio">Nenhum evento neste dia.</div>');
+    }
+    $('ag-conteudo').innerHTML = topo + '<div class="cal">' + cel + '</div>' + detalhe;
+  }
+
+  function mudarMes(delta) {
+    var d = new Date(AG_MES.ano, AG_MES.mes + delta, 1);
+    AG_MES = { ano: d.getFullYear(), mes: d.getMonth() };
+    AG_DIA = null;
+    renderAgenda();
+  }
+
+  function escolherDia(iso) {
+    AG_DIA = AG_DIA === iso ? null : iso;
+    renderAgenda();
+  }
+
+  // ---------- formulário de cadastro e edição
+  $('ag-novo').addEventListener('click', function () { abrirFormAgenda(null); });
+  $('ag-cancelar').addEventListener('click', function () {
+    AG_EDIT = null;
+    $('ag-form').classList.add('hidden');
+  });
+
+  function abrirFormAgenda(linha) {
+    var e = linha ? todosEventos().filter(function (x) { return x.linha === linha; })[0] : null;
+    AG_EDIT = e ? e.linha : null;
+    $('ag-form-titulo').textContent = e ? 'Editar evento' : 'Novo evento';
+    $('ag-data').value = e ? e.dataISO : hojeISO();
+    $('ag-inicio').value = e ? e.inicio : '';
+    $('ag-fim').value = e ? e.fim : '';
+    $('ag-titulo').value = e ? e.titulo : '';
+    $('ag-desc').value = e ? e.descricao : '';
+    $('ag-local').value = e ? e.local : '';
+    $('ag-departamento').value = e ? e.coordenadoria : '';
+    $('ag-nivel').value = e ? e.nivel : '';
+    $('msg-agenda').innerHTML = '';
+    $('ag-form').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function avisoAgenda(t) { $('msg-agenda').innerHTML = '<div class="erro">' + esc(t) + '</div>'; }
+
+  $('ag-salvar').addEventListener('click', function () {
+    var p = {
+      data: $('ag-data').value, inicio: $('ag-inicio').value, fim: $('ag-fim').value,
+      titulo: $('ag-titulo').value.trim(), descricao: $('ag-desc').value.trim(), local: $('ag-local').value.trim(),
+      coordenadoria: $('ag-departamento').value, nivel: $('ag-nivel').value
+    };
+    if (!p.data) return avisoAgenda('Escolha a data.');
+    if (!p.titulo) return avisoAgenda('Informe o título do evento.');
+    if (!p.coordenadoria) return avisoAgenda('Escolha o departamento do evento.');
+    if (!p.nivel) return avisoAgenda('Escolha o nível do evento.');
+    if (p.inicio && p.fim && p.fim < p.inicio) return avisoAgenda('O horário de fim é antes do início.');
+    var editando = AG_EDIT;
+    mostrarCarregando(true);
+    chamar(editando ? 'editarEvento' : 'criarEvento', editando ? [TOKEN, editando, p] : [TOKEN, p],
+      function () {
+        mostrarCarregando(false);
+        AG_EDIT = null;
+        $('ag-form').classList.add('hidden');
+        $('msg-agenda').innerHTML = '';
+        atualizarAgenda();
+      },
+      function (e) { mostrarCarregando(false); avisoAgenda(e.message); });
+  });
+
+  function editarEvento(linha) { abrirFormAgenda(linha); }
+
+  function excluirEvento(linha) {
+    var e = todosEventos().filter(function (x) { return x.linha === linha; })[0];
+    var pedir = !AGENDA.usuario.secretario && e && e.status === 'Aprovado';
+    var pergunta = pedir
+      ? 'Pedir a exclusão deste evento? Ele fica pendente até o secretário confirmar.'
+      : 'Excluir este evento?';
+    if (!confirm(pergunta)) return;
+    mostrarCarregando(true);
+    chamar('removerEvento', [TOKEN, linha],
+      function () { mostrarCarregando(false); atualizarAgenda(); },
+      function (err) { mostrarCarregando(false); alert(err.message); });
+  }
+
+  // ---------- aprovação de eventos (secretário, na aba Aprovar)
+  function renderAprovarAgenda() {
+    var box = $('lista-aprovar-agenda');
+    if (!box) return;
+    if (!AGENDA || !AGENDA.usuario.secretario || !AGENDA.pendentes.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="titulo" style="margin-top:18px">Eventos aguardando aprovação</div>' +
+      AGENDA.pendentes.map(function (e, i) {
+        var selo = e.pedidoExclusao ? '<span class="status st-Pendente">Pedido de exclusão</span>' : '';
+        var sim = e.pedidoExclusao ? 'Confirmar exclusão' : 'Aprovar';
+        var nao = e.pedidoExclusao ? 'Manter evento' : 'Recusar';
+        return '<div class="item" id="ev-pend-' + i + '">' +
+          '<div class="linha1"><span>' + dataBR(e.dataISO) + ' · ' + esc(e.inicio || 'sem horário') + '</span>' + selo + '</div>' +
+          '<div class="det"><b>' + esc(e.titulo) + '</b> · ' + esc(e.coordenadoria) + ' · ' + esc(e.nivel) + '</div>' +
+          (e.local ? '<div class="det">📍 ' + esc(e.local) + '</div>' : '') +
+          (e.descricao ? '<div class="det">' + esc(e.descricao) + '</div>' : '') +
+          (e.lancadoPor ? '<div class="det">Lançado por ' + esc(e.lancadoPor) + '</div>' : '') +
+          '<div class="acoes">' +
+            '<button class="verde" onclick="decidirEventoAt(' + e.linha + ', \'Aprovado\', \'\')">' + sim + '</button>' +
+            '<button class="verm" onclick="abrirRecusaEv(' + i + ')">' + nao + '</button>' +
+          '</div>' +
+          '<div id="ev-recusa-' + i + '" class="hidden">' +
+            '<textarea id="ev-motivo-' + i + '" placeholder="Motivo"></textarea>' +
+            '<button class="btn verm" onclick="recusarEv(' + e.linha + ', ' + i + ')">Confirmar</button>' +
+          '</div></div>';
+      }).join('');
+  }
+
+  function abrirRecusaEv(i) { $('ev-recusa-' + i).classList.toggle('hidden'); }
+
+  function recusarEv(linha, i) {
+    var motivo = $('ev-motivo-' + i).value.trim();
+    if (!motivo) { alert('Escreva o motivo.'); return; }
+    decidirEventoAt(linha, 'Recusado', motivo);
+  }
+
+  function decidirEventoAt(linha, decisao, motivo) {
+    mostrarCarregando(true);
+    chamar('decidirEvento', [TOKEN, linha, decisao, motivo],
+      function () { mostrarCarregando(false); atualizarAgenda(); },
+      function (e) { mostrarCarregando(false); alert(e.message); });
+  }
+
+  // ---------------------------------------------------------- início e administração
+  $('card-agenda').addEventListener('click', function () { AGENDA_ADMIN = false; mostrarTela('agenda'); });
+  $('card-admin').addEventListener('click', function () {
+    if (TOKEN && ESTADO) return mostrarTela('admin');
+    mostrarTela('login');
+  });
+  $('card-financeiro').addEventListener('click', function () { mostrarTela('lancar'); });
+  $('card-cadastro').addEventListener('click', function () { AGENDA_ADMIN = true; mostrarTela('agenda'); });
+
+  function renderAdmin() {
+    if (!ESTADO) return;
+    var sec = ESTADO.usuario.secretario;
+    $('admin-ola').textContent = 'Olá, ' + ESTADO.usuario.nome;
+    var finPend = sec ? ESTADO.pendentes.length : 0;
+    $('card-fin-sub').textContent = finPend
+      ? finPend + ' lançamento(s) aguardando aprovação'
+      : 'Lançamentos, saldos e extrato';
+    var evPend = AGENDA ? AGENDA.pendentes.length : 0;
+    $('card-ev-sub').textContent = evPend
+      ? evPend + ' evento(s) aguardando aprovação'
+      : 'Cadastrar, editar e excluir eventos';
+  }
+
   // ---------------------------------------------------------- início
+
   setTipo('Entrada');
+  mostrarTela('inicio');
   carregar();
 </script>
 </body>
