@@ -339,7 +339,7 @@
     TIPO = t;
     $('t-entrada').className = 'chip' + (t === 'Entrada' ? ' on-entrada' : '');
     $('t-saida').className = 'chip' + (t === 'Saída' ? ' on-saida' : '');
-    $('comp-obr').textContent = t === 'Saída' ? '(obrigatório em saída)' : '(opcional)';
+    $('comp-obr').textContent = '(obrigatório)';
     $('f-desc').placeholder = t === 'Saída' ? 'Ex.: compra de material' : 'Ex.: Entradas cantina';
     $('comp-dica').textContent = t === 'Saída'
       ? 'Nota fiscal com CNPJ da igreja (preferencialmente escaneada).'
@@ -443,7 +443,7 @@
 
     if (!valor || valor <= 0) return erroEnvio('Informe um valor maior que zero.');
     if (!data) return erroEnvio('Escolha a data.');
-    if (TIPO === 'Saída' && !temArquivo) return erroEnvio('Toda saída precisa de comprovante. Tire uma foto ou escolha o arquivo.');
+    if (!temArquivo) return erroEnvio('Todo lançamento precisa de comprovante. Tire uma foto ou escolha o arquivo.');
 
     var espera = setInterval(function () {}, 100);
     $('btn-enviar').disabled = true;
