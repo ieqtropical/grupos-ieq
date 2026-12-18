@@ -505,7 +505,15 @@
   // ---------------------------------------------------------- telas
   function renderSaldos() {
     if (!ESTADO) return;
-    $('lista-saldos').innerHTML = ESTADO.resumos.map(function (r) {
+    var total = '';
+    if (ESTADO.usuario.secretario) {
+      var soma = ESTADO.resumos.reduce(function (acc, r) { return acc + (Number(r.saldo) || 0); }, 0);
+      total = '<div class="grupo" style="background:linear-gradient(135deg,#1F4E79,#2E75B6);margin-bottom:16px;">' +
+        '<div><div class="nome">Saldo total em caixa</div>' +
+        '<div class="pend">Soma de todos os grupos</div></div>' +
+        '<div class="valor">' + reais(soma) + '</div></div>';
+    }
+    $('lista-saldos').innerHTML = total + ESTADO.resumos.map(function (r) {
       var minha = ESTADO.usuario.grupos.indexOf(r.grupo) >= 0 ? ' · seu grupo' : '';
       return '<div class="grupo" style="background:' + COR[r.grupo] + '">' +
         '<div><div class="nome">' + esc(r.grupo) + '</div>' +
