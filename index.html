@@ -169,6 +169,7 @@
 
   <!-- SALDOS -->
   <section id="tela-saldos" class="tela hidden">
+    <div id="total-saldos"></div>
     <div class="titulo">Saldos dos grupos</div>
     <div id="lista-saldos"></div>
   </section>
@@ -513,7 +514,8 @@
         '<div class="pend">Soma de todos os grupos</div></div>' +
         '<div class="valor">' + reais(soma) + '</div></div>';
     }
-    $('lista-saldos').innerHTML = total + ESTADO.resumos.map(function (r) {
+    $('total-saldos').innerHTML = total;
+    $('lista-saldos').innerHTML = ESTADO.resumos.map(function (r) {
       var minha = ESTADO.usuario.grupos.indexOf(r.grupo) >= 0 ? ' · seu grupo' : '';
       return '<div class="grupo" style="background:' + COR[r.grupo] + '">' +
         '<div><div class="nome">' + esc(r.grupo) + '</div>' +
